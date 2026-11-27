@@ -14,6 +14,8 @@ constexpr auto usageText = R"(usage:
   iac read [-n <count>]
   iac rooms
   iac --version   the version and the commit it was built from
+  iac crashes list  this machine's iac crash reports nobody has marked
+                    fixed, grouped by where they happened
 
   every command also takes --room <[dir | [user@]host:dir][#name]>
 )";

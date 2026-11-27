@@ -237,5 +237,11 @@ int main(int argc, char* argv[])
         return *handlerExitCode;
     }
 
+    if (auto crashesExitCode = pondcrashreports::runCrashesCommandIfRequested(
+            {.appName = "iac"}, argc, argv))
+    {
+        return *crashesExitCode;
+    }
+
     return runIac(argc, argv);
 }

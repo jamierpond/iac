@@ -60,6 +60,7 @@ iac monitor [--ignore-from <name>] [--all] [--once|-1] [-n|--count <n>]
 iac read [-n <count>]                  print the last <count> messages (default 20)
 iac rooms                              list the store's rooms
 iac --version                          e.g. iac 0.1.0+f30059f: semver, then the commit it was built from
+iac crashes list                       this machine's unfixed iac crash reports, grouped by where they happened
 ```
 
 Every command also takes `--room <[dir | [user@]host:dir][#name]>` (see
