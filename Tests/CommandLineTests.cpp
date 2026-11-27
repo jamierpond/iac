@@ -2,6 +2,7 @@
 #include "TemporaryStore.h"
 
 #include <eacp/Core/Process/Process.h>
+#include <eacp/Core/Utils/Files.h>
 
 #include <NanoTest/NanoTest.h>
 
@@ -93,6 +94,13 @@ std::vector<std::string>
 
     check(monitorResult.exitCode == 0);
     return splitLines(monitorResult.output);
+}
+
+// Windows writes standard output in text mode and git may check files out with CRLF line endings.
+std::string removeCarriageReturns(std::string text)
+{
+    std::erase(text, '\r');
+    return text;
 }
 
 bool hasLineEndingWith(const std::vector<std::string>& lines,
@@ -226,4 +234,17 @@ auto tMonitorBreakout =
                                   {{"chatter", "other"}});
     check(lines.size() == 1);
     check(lines[0].ends_with(": chatter"));
+};
+
+auto tDocs =
+    test("CommandLine/docs prints docs/AgentDocs.md, starting with '## iac:'") = []
+{
+    auto options = eacp::Processes::ProcessOptions {};
+    options.executable = IAC_BINARY_PATH;
+    options.arguments.push_back("docs");
+    const auto result = eacp::Processes::run(std::move(options));
+    const auto printedDocs = removeCarriageReturns(result.output);
+    check(result.exitCode == 0);
+    check(printedDocs == removeCarriageReturns(eacp::Files::readFile(IAC_AGENT_DOCS_PATH)));
+    check(printedDocs.starts_with("## iac: "));
 };

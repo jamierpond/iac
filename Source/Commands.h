@@ -13,6 +13,8 @@ int printUsageError();
 
 int printHelp();
 
+int printAgentDocs();
+
 int runPublishCommand(const Room& room,
                       const std::vector<std::string>& arguments,
                       const std::string& defaultSender,

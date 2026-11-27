@@ -69,6 +69,7 @@ pond_add_line_coverage_counters()
 
 # Everything but main(), so the tests link the same code the binary runs.
 add_library(iacCore STATIC
+        Source/DocsCommand.cpp
         Source/HelpCommand.cpp
         Source/HubConfiguration.cpp
         Source/Message.cpp
@@ -87,7 +88,8 @@ target_include_directories(iacCore PUBLIC Source)
 target_link_libraries(iacCore PUBLIC
         emberstore
         SessionLog
-        PondApp)
+        PondApp
+        ResEmbed)
 
 if (WIN32)
     # CommandLineToArgvW
@@ -97,6 +99,10 @@ endif ()
 add_executable(iac Source/Main.cpp)
 pond_add_version_library(iacVersion)
 target_link_libraries(iac PRIVATE iacCore iacVersion)
+res_embed_add(iac
+        FILES docs/AgentDocs.md
+        NAMESPACE AgentDocs
+        CATEGORY AgentDocs)
 pond_write_line_coverage(iac APP_NAME iac)
 pond_enable_crash_reports(iac)
 

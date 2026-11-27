@@ -14,6 +14,7 @@ constexpr auto usageText = R"(usage:
   iac read [-n <count>]
   iac rooms
   iac --version   the version and the commit it was built from
+  iac docs        how coding agents use iac, as Markdown
   iac crashes list  this machine's iac crash reports nobody has marked
                     fixed, grouped by where they happened
 

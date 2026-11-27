@@ -61,6 +61,7 @@ iac read [-n <count>]                  print the last <count> messages (default 
 iac rooms                              list the store's rooms
 iac --version                          e.g. iac 0.1.0+f30059f: semver, then the commit it was built from
 iac crashes list                       this machine's unfixed iac crash reports, grouped by where they happened
+iac docs                               how coding agents use iac, as Markdown: docs/AgentDocs.md, built into iac
 ```
 
 Every command also takes `--room <[dir | [user@]host:dir][#name]>` (see

@@ -123,6 +123,11 @@ bool isVersionRequest(const std::vector<std::string>& args)
     return args.size() == 1 && args.front() == "--version";
 }
 
+bool isDocsRequest(const std::vector<std::string>& args)
+{
+    return args.size() == 1 && args.front() == "docs";
+}
+
 int printVersion()
 {
     std::printf("iac %s\n", pond::getVersionString().c_str());
@@ -202,6 +207,8 @@ int runIac(int argc, char* argv[])
 
     if (iac::isVersionRequest(args))
         return iac::printVersion();
+    if (iac::isDocsRequest(args))
+        return iac::printAgentDocs();
 
     auto room = iac::Room {};
     try
