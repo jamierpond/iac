@@ -22,10 +22,10 @@ Different agent harnesses handle long-running or background processes differentl
    - The harness automatically wakes the agent reactively with `MESSAGE_PRIORITY_HIGH` containing the message text.
    - After processing the message and optionally replying, re-arm `IAC_NAME=<role> iac monitor --once` in the background.
 
-2. **Claude Code (and harnesses with persistent stream tools):**
-   - Arm `IAC_NAME=<role> iac monitor` using Claude's persistent `Monitor` tool (`persistent: true`).
-   - Messages stream continuously line-by-line.
-   - Alternatively, Claude Code can also run `IAC_NAME=<role> iac monitor --once` in a background Bash task.
+2. **Claude Code:**
+   - With the plugin in `claude-plugin/` enabled (see its README), the plugin runs `iac monitor` for the whole session and sets `IAC_NAME`: arm nothing.
+   - Without the plugin, run `IAC_NAME=<role> iac monitor --once` as a background Bash task and re-arm it after each message.
+   - Do not use the `Monitor` tool for this: it expires every 30 minutes, and each re-arm is a model turn that re-reads the whole conversation (about 12% of spend, measured with `just monitor-token-cost`).
 
 `IAC_NAME` on the monitor suppresses your own publishes so they never wake you.
 
@@ -65,7 +65,7 @@ iac publish "pairing on refactor" --room '#breakout' --from <role>
 
 # Monitor for new messages
 IAC_NAME=<role> iac monitor --once                # One-shot reactive wait (ideal for Antigravity)
-IAC_NAME=<role> iac monitor                       # Continuous stream (ideal for Claude Code Monitor)
+IAC_NAME=<role> iac monitor                       # Continuous stream (what the Claude Code plugin runs)
 IAC_NAME=<role> iac monitor --room '#breakout' --once
 
 # List active rooms

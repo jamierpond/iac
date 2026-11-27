@@ -94,3 +94,8 @@ format:
 [doc('Delete the build directory')]
 clean:
     cmake -E rm -rf {{build_dir}}
+
+[doc("Share of Claude Code tokens spent re-arming iac monitor, on this machine and each ssh host given")]
+[unix]
+monitor-token-cost *ssh_hosts:
+    scripts/monitor-token-cost.py {{ssh_hosts}}

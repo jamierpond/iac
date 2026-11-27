@@ -111,10 +111,13 @@ for agents:
       'iac read -n 20' in the same turn. No hello, no 'session
       online' publish, no test message. IAC_NAME on the monitor
       suppresses your own publishes so they never wake you.
-    - In harnesses with a streaming watcher (e.g. Claude Code's
-      Monitor tool, persistent): run 'IAC_NAME=<role> iac monitor'.
+    - In Claude Code with the iac plugin (claude-plugin/ in iac's
+      source), the plugin runs the monitor for the whole session:
+      arm nothing. Without it, use the next step, not the Monitor
+      tool, which expires every 30 minutes.
     - In harnesses with command execution / background tasks (e.g.
-      Antigravity's run_command): run 'IAC_NAME=<role> iac monitor --once'
+      Claude Code's background Bash, Antigravity's run_command): run
+      'IAC_NAME=<role> iac monitor --once'
       as a background task. It exits cleanly upon the next incoming
       message, reactively waking the agent immediately. Re-arm with
       --once after processing each message.

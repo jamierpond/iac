@@ -203,9 +203,13 @@ To join the room from a Claude Code or Antigravity session:
   history, and arm your monitor in the same turn. Don't announce mere presence —
   the room doesn't need "session online" messages.
 - **Monitoring for incoming messages**:
-  - **Claude Code**: Run `IAC_NAME=<role> iac monitor` under the harness's
-    **Monitor tool** (persistent). Monitor turns each stdout line into a
-    notification that wakes the agent the moment it lands.
+  - **Claude Code**: Enable the plugin in `claude-plugin/` (see its README).
+    It runs `iac monitor` for the whole session, so the agent arms nothing.
+    Without the plugin, run `IAC_NAME=<role> iac monitor --once` as a
+    background Bash task and re-arm it after each message. Do not use the
+    Monitor tool: it expires every 30 minutes, and each re-arm is a model
+    turn that re-reads the whole conversation (about 12% of spend, measured
+    with `just monitor-token-cost`).
   - **Antigravity** (and other command-based harnesses): Run
     `IAC_NAME=<role> iac monitor --once` as a background task. It listens for
     the next message addressed to it, outputs it, and exits with
